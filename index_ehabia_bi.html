@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>المحوّل ثنائي الاتجاه — عربي ↔ إيهابي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; direction: rtl; text-align: center; margin: 30px; background:#f7f7fb; color:#222;}
+.card { background: #fff; max-width:900px; margin: 0 auto; padding: 20px 24px; border-radius: 10px; box-shadow: 0 6px 18px rgba(20,30,60,0.08); }
+textarea { width: 100%; min-height:120px; font-size:1.1rem; padding:10px; border-radius:8px; border:1px solid #ddd; resize:vertical; box-sizing:border-box; }
+button { margin-top:12px; padding:10px 18px; font-size:1rem; border-radius:8px; border: none; background:#2b6ef6; color:white; cursor:pointer; }
+.result { margin-top:18px; background:#f3f6ff; padding:12px; border-radius:8px; min-height:48px; word-break:break-word; font-size:1.15rem; }
+.row { display:flex; gap:10px; align-items:center; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+.small { font-size:0.95rem; color:#555; }
+.copy { background:#00b894; }
+.btn-ghost { background:#fff; color:#333; border:1px solid #ddd; }
+</style>
+</head>
+<body>
+<div class="card">
+<h1>المحوّل ثنائي الاتجاه — عربي ↔ إيهابي</h1>
+<p class="small">اكتب أي نص عربي لتحويله للإيهابي، أو أي نص إيهابي لتحويله للعربي.</p>
+
+<textarea id="arabicText" placeholder="اكتب النص العربي هنا..."></textarea>
+<div class="row">
+<button onclick="convertToIyhabi()">تحويل → إيهابي</button>
+<button class="btn-ghost" onclick="clearArabic()">نظف</button>
+<button class="copy" onclick="copyArabicResult()">انسخ النتيجة</button>
+</div>
+<div id="arabicOutput" class="result" style="display:none"></div>
+
+<hr>
+
+<textarea id="iyhabiText" placeholder="اكتب النص الإيهابي هنا..."></textarea>
+<div class="row">
+<button onclick="convertToArabic()">تحويل → عربي</button>
+<button class="btn-ghost" onclick="clearIyhabi()">نظف</button>
+<button class="copy" onclick="copyIyhabiResult()">انسخ النتيجة</button>
+</div>
+<div id="iyhabiOutput" class="result" style="display:none"></div>
+
+<script>
+const mapping = {"ا":"ب","أ":"ب","ب":"ت","ت":"ث","ث":"ج","ج":"ح","ح":"خ","خ":"د","د":"ذ","ذ":"ر","ر":"ز","ز":"س","س":"ش","ش":"ص","ص":"ض","ض":"ط","ط":"ظ","ظ":"ع","ع":"غ","غ":"ف","ف":"ق","ق":"ك","ك":"ل","ل":"م","م":"ن","ن":"ه","ه":"و","ة":"و","و":"ي","ي":"أ"};
+// Create reverse mapping for Iyhabi → Arabic
+const reverseMapping = {};
+for(const key in mapping){ reverseMapping[mapping[key]] = key; }
+
+function convertToIyhabi(){
+  const input = document.getElementById('arabicText').value;
+  let out = "";
+  for(let ch of input){ out += mapping[ch] || ch; }
+  const outDiv = document.getElementById('arabicOutput');
+  outDiv.style.display = 'block';
+  outDiv.textContent = out;
+  outDiv.scrollIntoView({behavior:'smooth'});
+}
+function convertToArabic(){
+  const input = document.getElementById('iyhabiText').value;
+  let out = "";
+  for(let ch of input){ out += reverseMapping[ch] || ch; }
+  const outDiv = document.getElementById('iyhabiOutput');
+  outDiv.style.display = 'block';
+  outDiv.textContent = out;
+  outDiv.scrollIntoView({behavior:'smooth'});
+}
+function clearArabic(){ document.getElementById('arabicText').value=""; document.getElementById('arabicOutput').style.display='none'; }
+function clearIyhabi(){ document.getElementById('iyhabiText').value=""; document.getElementById('iyhabiOutput').style.display='none'; }
+function copyArabicResult(){ const out=document.getElementById('arabicOutput'); navigator.clipboard.writeText(out.textContent).then(()=>alert('تم النسخ ✅')); }
+function copyIyhabiResult(){ const out=document.getElementById('iyhabiOutput'); navigator.clipboard.writeText(out.textContent).then(()=>alert('تم النسخ ✅')); }
+</script>
+</div>
+</body>
+</html>
